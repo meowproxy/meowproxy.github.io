@@ -4,40 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeowProxy — 让通知准时到达的代理客户端</title>
-<meta name="description" content="MeowProxy: Windows / Android 代理客户端，六协议支持、订阅导入、通知异常处理。">
+<meta name="description" content="MeowProxy: Windows / Android 代理客户端，六协议支持、订阅导入、通知异常处理、安装与使用帮助。">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{
-  --bg:#14101a; --bg2:#1d1626; --card:#241b31; --line:#382a4a;
-  --text:#f5eef4; --muted:#b8a6c4; --pink:#ff8fb8; --pink2:#ffc2d6; --white:#fff7fa;
-  --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-a{color:var(--pink);text-decoration:none}
-a:hover{text-decoration:underline}
+:root{--bg:#14101a;--bg2:#1d1626;--card:#241b31;--line:#382a4a;--text:#f5eef4;--muted:#b8a6c4;--pink:#ff8fb8;--pink2:#ffc2d6;--white:#fff7fa;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--pink);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(20,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(20,16,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
 .nav img{width:36px;height:36px;border-radius:9px}
-.nav .brand{font-weight:700;font-size:18px;color:var(--white);margin-right:auto}
+.brand{font-weight:700;font-size:18px;color:var(--white)}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;margin-right:auto;font-size:14px}
+.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--pink2);text-decoration:none}
 .langs{display:flex;gap:6px;flex-wrap:wrap}
-.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
-  padding:4px 12px;font-size:13px;cursor:pointer;transition:.15s}
+.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
 .langs button:hover{color:var(--white);border-color:var(--pink)}
 .langs button.active{background:var(--pink);border-color:var(--pink);color:#2a1220;font-weight:600}
 .hero{text-align:center;padding:72px 0 56px}
 .hero img.logo{width:160px;height:160px;border-radius:36px;box-shadow:0 18px 48px rgba(255,143,184,.28)}
-.hero h1{font-size:48px;margin:26px 0 8px;letter-spacing:.5px;color:var(--white)}
-.hero .tagline{font-size:20px;color:var(--pink2)}
-.hero .sub{color:var(--muted);max-width:620px;margin:16px auto 0}
-.hero .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 26px;border-radius:999px;font-weight:600;font-size:15px}
-.btn.primary{background:var(--pink);color:#2a1220}
-.btn.primary:hover{background:var(--pink2);text-decoration:none}
-.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.hero h1{font-size:48px;margin:26px 0 8px;color:var(--white)}
+.tagline{font-size:20px;color:var(--pink2)}
+.sub{color:var(--muted);max-width:620px;margin:16px auto 0}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 26px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn.primary{background:var(--pink);color:#2a1220}.btn.primary:hover{background:var(--pink2);text-decoration:none}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:transparent}
 .btn.ghost:hover{border-color:var(--pink);text-decoration:none}
 section{padding:44px 0}
 h2{font-size:27px;color:var(--white);margin-bottom:8px}
@@ -45,219 +38,158 @@ h2{font-size:27px;color:var(--white);margin-bottom:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .card h3{font-size:17px;color:var(--pink2);margin-bottom:8px}
-.card p{color:var(--muted);font-size:14.5px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul,.card ol{padding-left:20px}
 .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .dl .card{text-align:center;padding:32px 24px}
-.dl .os{font-size:21px;font-weight:700;color:var(--white)}
-.dl .note{color:var(--muted);font-size:14px;margin:8px 0 18px}
-.badge{display:inline-block;background:rgba(255,143,184,.14);border:1px solid var(--pink);color:var(--pink2);
-  border-radius:999px;padding:5px 16px;font-size:13px;font-weight:600}
+.os{font-size:21px;font-weight:700;color:var(--white)}
+.note{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.badge{display:inline-block;background:rgba(255,143,184,.14);border:1px solid var(--pink);color:var(--pink2);border-radius:999px;padding:5px 16px;font-size:13px;font-weight:600}
 ol.steps{list-style:none;counter-reset:step;display:grid;gap:14px}
 ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 20px 68px;position:relative}
-ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;
-  width:32px;height:32px;border-radius:50%;background:var(--pink);color:#2a1220;font-weight:700;
-  display:flex;align-items:center;justify-content:center}
+ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#2a1220;font-weight:700;display:flex;align-items:center;justify-content:center}
 ol.steps h3{font-size:16px;color:var(--white);margin-bottom:4px}
 ol.steps p{color:var(--muted);font-size:14.5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;color:var(--white);font-size:16px}
+details p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.addr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+code{background:#171021;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--pink2);word-break:break-all;font-size:14px}
+.warn{color:var(--pink2);font-size:14.5px}
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
-@media(max-width:560px){
-  .hero{padding:48px 0 40px}.hero h1{font-size:36px}.hero img.logo{width:128px;height:128px}
-  .hero .tagline{font-size:17px}h2{font-size:23px}
-}
+footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+@media(max-width:560px){.hero{padding:48px 0 40px}.hero h1{font-size:36px}.hero img.logo{width:128px;height:128px}.tagline{font-size:17px}h2{font-size:23px}.navlinks{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <img src="logo.png" alt="MeowProxy">
-    <span class="brand">MeowProxy</span>
-    <nav class="langs" id="langs">
-      <button data-lang="zh" class="active">中文</button>
-      <button data-lang="en">English</button>
-      <button data-lang="ja">日本語</button>
-      <button data-lang="ko">한국어</button>
-      <button data-lang="ru">Русский</button>
-    </nav>
-  </div>
-</header>
+<header><div class="wrap nav">
+<img src="logo.png" alt="MeowProxy"><span class="brand">MeowProxy</span>
+<nav class="navlinks">
+<a href="#download" data-i18n="navDownload"></a><a href="#install" data-i18n="navInstall"></a>
+<a href="#help" data-i18n="navHelp"></a><a href="#faq" data-i18n="navFaq"></a><a href="#support" data-i18n="navSupport"></a>
+</nav>
+<nav class="langs" id="langs">
+<button data-lang="zh" class="active">中文</button><button data-lang="en">English</button>
+<button data-lang="ja">日本語</button><button data-lang="ko">한국어</button><button data-lang="ru">Русский</button>
+</nav></div></header>
 
 <main class="wrap">
-  <div class="hero">
-    <img class="logo" src="logo.png" alt="MeowProxy Logo">
-    <h1>MeowProxy</h1>
-    <p class="tagline" data-i18n="tagline"></p>
-    <p class="sub" data-i18n="heroSub"></p>
-    <div class="cta">
-      <a class="btn primary" href="#download" data-i18n="ctaDownload"></a>
-      <a class="btn ghost" href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+<div class="hero">
+<img class="logo" src="logo.png" alt="MeowProxy Logo"><h1>MeowProxy</h1>
+<p class="tagline" data-i18n="tagline"></p><p class="sub" data-i18n="heroSub"></p>
+<div class="cta"><a class="btn primary" href="#download" data-i18n="ctaDownload"></a>
+<a class="btn ghost" href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener">GitHub</a></div>
+</div>
 
-  <section id="download">
-    <h2 data-i18n="dlTitle"></h2>
-    <p class="section-sub" data-i18n="dlSub"></p>
-    <div class="dl">
-      <div class="card">
-        <div class="os">Windows</div>
-        <p class="note" data-i18n="winNote"></p>
-        <span class="badge" data-i18n="comingSoon"></span>
-      </div>
-      <div class="card">
-        <div class="os">Android</div>
-        <p class="note" data-i18n="andNote"></p>
-        <span class="badge" data-i18n="comingSoon"></span>
-      </div>
-    </div>
-  </section>
+<section id="download"><h2 data-i18n="dlTitle"></h2><p class="section-sub" data-i18n="dlSub"></p>
+<div class="dl">
+<div class="card"><div class="os">Windows</div><p class="note" data-i18n="winNote"></p><span class="badge" data-i18n="comingSoon"></span></div>
+<div class="card"><div class="os">Android</div><p class="note" data-i18n="andNote"></p><span class="badge" data-i18n="comingSoon"></span></div>
+</div></section>
 
-  <section id="features">
-    <h2 data-i18n="featTitle"></h2>
-    <p class="section-sub" data-i18n="featSub"></p>
-    <div class="grid">
-      <div class="card"><h3 data-i18n="f1t"></h3><p data-i18n="f1p"></p></div>
-      <div class="card"><h3 data-i18n="f2t"></h3><p data-i18n="f2p"></p></div>
-      <div class="card"><h3 data-i18n="f3t"></h3><p data-i18n="f3p"></p></div>
-      <div class="card"><h3 data-i18n="f4t"></h3><p data-i18n="f4p"></p></div>
-    </div>
-  </section>
+<section id="version"><h2 data-i18n="verTitle"></h2><p class="section-sub" data-i18n="verSub"></p>
+<div class="card"><h3>0.1.0-alpha</h3><p data-i18n="verP"></p><p style="margin-top:14px"><span class="badge" data-i18n="verBadge"></span></p></div>
+</section>
 
-  <section id="notify">
-    <h2 data-i18n="notifyTitle"></h2>
-    <p class="section-sub" data-i18n="notifySub"></p>
-    <ol class="steps">
-      <li><h3 data-i18n="n1t"></h3><p data-i18n="n1p"></p></li>
-      <li><h3 data-i18n="n2t"></h3><p data-i18n="n2p"></p></li>
-      <li><h3 data-i18n="n3t"></h3><p data-i18n="n3p"></p></li>
-      <li><h3 data-i18n="n4t"></h3><p data-i18n="n4p"></p></li>
-    </ol>
-  </section>
+<section id="features"><h2 data-i18n="featTitle"></h2><p class="section-sub" data-i18n="featSub"></p>
+<div class="grid">
+<div class="card"><h3 data-i18n="f1t"></h3><p data-i18n="f1p"></p></div>
+<div class="card"><h3 data-i18n="f2t"></h3><p data-i18n="f2p"></p></div>
+<div class="card"><h3 data-i18n="f3t"></h3><p data-i18n="f3p"></p></div>
+<div class="card"><h3 data-i18n="f4t"></h3><p data-i18n="f4p"></p></div>
+</div></section>
+
+<section id="notify"><h2 data-i18n="notifyTitle"></h2><p class="section-sub" data-i18n="notifySub"></p>
+<ol class="steps">
+<li><h3 data-i18n="n1t"></h3><p data-i18n="n1p"></p></li>
+<li><h3 data-i18n="n2t"></h3><p data-i18n="n2p"></p></li>
+<li><h3 data-i18n="n3t"></h3><p data-i18n="n3p"></p></li>
+<li><h3 data-i18n="n4t"></h3><p data-i18n="n4p"></p></li>
+</ol></section>
+
+<section id="install"><h2 data-i18n="insTitle"></h2><p class="section-sub" data-i18n="insSub"></p>
+<div class="two">
+<div><h3 style="color:var(--pink2);margin-bottom:14px">Windows</h3><ol class="steps">
+<li><h3 data-i18n="iw1t"></h3><p data-i18n="iw1p"></p></li>
+<li><h3 data-i18n="iw2t"></h3><p data-i18n="iw2p"></p></li>
+<li><h3 data-i18n="iw3t"></h3><p data-i18n="iw3p"></p></li>
+<li><h3 data-i18n="iw4t"></h3><p data-i18n="iw4p"></p></li>
+</ol></div>
+<div><h3 style="color:var(--pink2);margin-bottom:14px">Android</h3><ol class="steps">
+<li><h3 data-i18n="ia1t"></h3><p data-i18n="ia1p"></p></li>
+<li><h3 data-i18n="ia2t"></h3><p data-i18n="ia2p"></p></li>
+<li><h3 data-i18n="ia3t"></h3><p data-i18n="ia3p"></p></li>
+<li><h3 data-i18n="ia4t"></h3><p data-i18n="ia4p"></p></li>
+</ol></div>
+</div></section>
+
+<section id="help"><h2 data-i18n="helpTitle"></h2><p class="section-sub" data-i18n="helpSub"></p>
+<div class="two">
+<div class="card"><h3>Windows</h3><ol>
+<li data-i18n="hw1"></li><li data-i18n="hw2"></li><li data-i18n="hw3"></li><li data-i18n="hw4"></li>
+</ol></div>
+<div class="card"><h3>Android</h3><ol>
+<li data-i18n="ha1"></li><li data-i18n="ha2"></li><li data-i18n="ha3"></li><li data-i18n="ha4"></li>
+</ol></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3 data-i18n="modeRuleT"></h3><p data-i18n="modeRuleP"></p></div>
+<div class="card"><h3 data-i18n="modeGlobalT"></h3><p data-i18n="modeGlobalP"></p></div>
+<div class="card"><h3 data-i18n="modeDirectT"></h3><p data-i18n="modeDirectP"></p></div>
+</div></section>
+
+<section id="faq"><h2 data-i18n="faqTitle"></h2><p class="section-sub" data-i18n="faqSub"></p>
+<details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+<details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+<details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+<details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+<details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+</section>
+
+<section id="support"><h2 data-i18n="supTitle"></h2><p class="section-sub" data-i18n="supSub"></p>
+<div class="card"><h3>GitHub Issues</h3><p data-i18n="supP"></p>
+<p style="margin-top:16px"><a class="btn primary" href="https://github.com/meowproxy/meowproxy/issues" target="_blank" rel="noopener" data-i18n="supBtn"></a></p></div>
+</section>
+
+<section id="donate"><h2 data-i18n="donTitle"></h2><p class="section-sub" data-i18n="donP"></p>
+<div class="card"><h3>USDT · TRC20</h3>
+<div class="addr"><code id="usdtAddr">TQeLTmvy2UdTZgmjM48YZR9ZvXontHFJhS</code>
+<button class="btn ghost" id="copyBtn" data-i18n="copyBtn"></button></div>
+<p class="warn" data-i18n="donWarn"></p></div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>MeowProxy · <a href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener">github.com/meowproxy/meowproxy</a></p>
-    <p data-i18n="footerNote"></p>
-  </div>
-</footer>
+<footer><div class="wrap">
+<p><strong style="color:var(--white)">MeowProxy</strong></p>
+<div class="links">
+<a href="https://github.com/meowproxy" target="_blank" rel="noopener" data-i18n="footOrg"></a>
+<a href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener" data-i18n="footRepo"></a>
+<a href="https://github.com/meowproxy/meowproxy/issues" target="_blank" rel="noopener">Issues</a>
+<a href="https://github.com/cheneva283-ops/pool-filter" target="_blank" rel="noopener">pool-filter</a>
+</div>
+<p data-i18n="footerNote"></p>
+</div></footer>
 
 <script>
-const I18N = {
-zh:{
-  tagline:"让通知准时到达的代理客户端",
-  heroSub:"Windows 与 Android 双平台，界面清晰，连接稳定。针对 Telegram 等应用在代理下通知延迟、不响的问题做了专门处理。",
-  ctaDownload:"下载",
-  dlTitle:"下载", dlSub:"客户端正在开发中，首个版本发布后会在这里提供下载。",
-  winNote:"Windows 10 / 11，安装版与便携版", andNote:"Android 8.0 及以上，APK 直装",
-  comingSoon:"Coming Soon · 开发中",
-  featTitle:"功能", featSub:"够用、清楚、不折腾。",
-  f1t:"六协议支持", f1p:"VMess、VLESS（含 Reality）、Trojan、Shadowsocks、Hysteria2、TUIC，主流节点开箱可用。",
-  f2t:"订阅导入", f2p:"粘贴订阅链接或节点文本即可导入，支持 Base64 订阅体，节点卡片式列表，延迟一目了然。",
-  f3t:"pool-filter 一键导入", f3p:"内置 pool-filter 节点池入口，一键导入免费筛选节点，和你的订阅并排管理。",
-  f4t:"规则分流", f4p:"国内外流量自动分流，推送通道永远直连，规则可调，默认配置开箱即用。",
-  notifyTitle:"通知异常处理", notifySub:"代理开着，Telegram 通知却迟到？MeowProxy 从四处下手：",
-  n1t:"推送通道直连", n1p:"APNs、FCM 等推送域名永不进入代理，DNS 同步本地解析，通知不绕路。",
-  n2t:"切换节点不断连", n2p:"更换节点时不掐断现有连接，Telegram 长连接保持在线，消息不中断。",
-  n3t:"防节点抖动", n3p:"自动选优带容差，不因几十毫秒的波动频繁跳节点，避免 IP 反复变化打断会话。",
-  n4t:"安静常驻", n4p:"Android 前台通知低重要性，无声无横幅，保活不扰人。",
-  footerNote:"开源项目，开发中。内核基于开源 sing-box 集成。"
-},
-en:{
-  tagline:"The proxy client that keeps your notifications on time",
-  heroSub:"For Windows and Android. A clear interface, a stable connection, and dedicated handling for delayed or missing Telegram notifications behind a proxy.",
-  ctaDownload:"Download",
-  dlTitle:"Download", dlSub:"The client is in development. Downloads will appear here with the first release.",
-  winNote:"Windows 10 / 11, installer and portable builds", andNote:"Android 8.0+, direct APK",
-  comingSoon:"Coming Soon · In development",
-  featTitle:"Features", featSub:"Capable, clear, no fuss.",
-  f1t:"Six protocols", f1p:"VMess, VLESS (incl. Reality), Trojan, Shadowsocks, Hysteria2 and TUIC — mainstream nodes work out of the box.",
-  f2t:"Subscription import", f2p:"Paste a subscription URL or node links to import. Base64 subscription bodies supported, card-style node list with visible latency.",
-  f3t:"pool-filter one-tap import", f3p:"Built-in entry for the pool-filter node pool: import free screened nodes in one tap, managed alongside your subscriptions.",
-  f4t:"Rule-based routing", f4p:"Domestic and overseas traffic split automatically, push channels always go direct, rules adjustable with sane defaults.",
-  notifyTitle:"Notification reliability", notifySub:"Proxy on, but Telegram notifications arrive late? MeowProxy tackles it four ways:",
-  n1t:"Push channels go direct", n1p:"APNs, FCM and other push domains never enter the proxy, with local DNS resolution — notifications take no detour.",
-  n2t:"Switching without disconnects", n2p:"Changing nodes does not cut existing connections, so Telegram's long-lived connection stays online.",
-  n3t:"Anti-flapping selection", n3p:"Auto-selection with tolerance avoids hopping nodes over a few dozen milliseconds, keeping your IP — and sessions — stable.",
-  n4t:"Quiet presence", n4p:"On Android the foreground notification is low-importance: silent, no banners, alive without bothering you.",
-  footerNote:"Open source, in development. Core integration based on the open-source sing-box."
-},
-ja:{
-  tagline:"通知を時間どおりに届けるプロキシクライアント",
-  heroSub:"Windows と Android 対応。見やすい画面と安定した接続に加え、プロキシ利用時に Telegram の通知が遅れる・鳴らない問題へ専用の対策を入れています。",
-  ctaDownload:"ダウンロード",
-  dlTitle:"ダウンロード", dlSub:"現在開発中です。最初のリリースとあわせて、ここで配布します。",
-  winNote:"Windows 10 / 11、インストーラー版とポータブル版", andNote:"Android 8.0 以降、APK 直接配布",
-  comingSoon:"Coming Soon · 開発中",
-  featTitle:"機能", featSub:"十分で、わかりやすく、手間いらず。",
-  f1t:"6 プロトコル対応", f1p:"VMess、VLESS（Reality 含む）、Trojan、Shadowsocks、Hysteria2、TUIC。主要ノードがそのまま使えます。",
-  f2t:"サブスクリプション取り込み", f2p:"URL やノードリンクを貼るだけで取り込み。Base64 形式にも対応し、カード型リストで遅延が見えます。",
-  f3t:"pool-filter ワンタップ取り込み", f3p:"pool-filter ノードプールの入口を内蔵。無料の選別済みノードをワンタップで取り込み、購読と並べて管理できます。",
-  f4t:"ルール分流", f4p:"国内外の通信を自動で振り分け、プッシュ経路は常に直結。ルールは調整可能で、初期設定のままでも使えます。",
-  notifyTitle:"通知異常への対策", notifySub:"プロキシを入れると Telegram の通知が遅れる。その原因に 4 つの方法で対処します。",
-  n1t:"プッシュ経路は直結", n1p:"APNs や FCM などのプッシュ用ドメインはプロキシに入れず、DNS もローカルで解決。通知が遠回りしません。",
-  n2t:"切替で切断しない", n2p:"ノードを替えても既存の接続は切らず、Telegram の常時接続を維持します。",
-  n3t:"ノードのばたつき防止", n3p:"自動選択に許容差を持たせ、数十ミリ秒の揺れで跳び回らないようにし、IP とセッションを安定させます。",
-  n4t:"静かな常駐", n4p:"Android の前面通知は低重要度で、無音・バナーなし。邪魔をせずに生き続けます。",
-  footerNote:"オープンソース、開発中。コアはオープンソースの sing-box を統合しています。"
-},
-ko:{
-  tagline:"알림이 제시간에 도착하는 프록시 클라이언트",
-  heroSub:"Windows와 Android를 지원합니다. 깔끔한 화면과 안정적인 연결, 그리고 프록시 사용 시 Telegram 알림이 늦거나 오지 않는 문제에 대한 전용 처리를 담았습니다.",
-  ctaDownload:"다운로드",
-  dlTitle:"다운로드", dlSub:"현재 개발 중입니다. 첫 릴리스와 함께 이곳에서 제공합니다.",
-  winNote:"Windows 10 / 11, 설치판과 포터블판", andNote:"Android 8.0 이상, APK 직접 설치",
-  comingSoon:"Coming Soon · 개발 중",
-  featTitle:"기능", featSub:"충분하고, 명확하고, 번거롭지 않게.",
-  f1t:"6개 프로토콜 지원", f1p:"VMess, VLESS(Reality 포함), Trojan, Shadowsocks, Hysteria2, TUIC. 주요 노드를 바로 사용할 수 있습니다.",
-  f2t:"구독 가져오기", f2p:"구독 URL이나 노드 링크를 붙여넣으면 가져옵니다. Base64 구독 본문을 지원하고, 카드형 목록에서 지연을 확인할 수 있습니다.",
-  f3t:"pool-filter 원탭 가져오기", f3p:"pool-filter 노드 풀 입구를 내장했습니다. 무료 선별 노드를 한 번에 가져와 구독과 나란히 관리하세요.",
-  f4t:"규칙 기반 분기", f4p:"국내외 트래픽을 자동 분리하고 푸시 채널은 항상 직접 연결합니다. 규칙은 조정 가능하며 기본값으로도 충분합니다.",
-  notifyTitle:"알림 이상 처리", notifySub:"프록시를 켜면 Telegram 알림이 늦어지나요? 네 가지 방법으로 해결합니다.",
-  n1t:"푸시 채널 직접 연결", n1p:"APNs, FCM 등 푸시 도메인은 프록시에 넣지 않고 DNS도 로컬에서 해석해 알림이 돌아가지 않습니다.",
-  n2t:"전환해도 끊기지 않음", n2p:"노드를 바꿔도 기존 연결을 끊지 않아 Telegram의 상시 연결이 유지됩니다.",
-  n3t:"노드 흔들림 방지", n3p:"자동 선택에 허용 오차를 두어 수십 밀리초의 변동으로 노드를 오가지 않으므로 IP와 세션이 안정적입니다.",
-  n4t:"조용한 상주", n4p:"Android 포그라운드 알림은 낮은 중요도로 무음, 배너 없음. 방해 없이 살아 있습니다.",
-  footerNote:"오픈소스, 개발 중. 코어는 오픈소스 sing-box를 통합했습니다."
-},
-ru:{
-  tagline:"Прокси-клиент, с которым уведомления приходят вовремя",
-  heroSub:"Для Windows и Android. Понятный интерфейс, стабильное соединение и специальная обработка задержек и пропаж уведомлений Telegram за прокси.",
-  ctaDownload:"Скачать",
-  dlTitle:"Скачать", dlSub:"Клиент в разработке. Ссылки появятся здесь с первым релизом.",
-  winNote:"Windows 10 / 11, установщик и портативная версия", andNote:"Android 8.0+, прямой APK",
-  comingSoon:"Coming Soon · В разработке",
-  featTitle:"Возможности", featSub:"Достаточно, понятно, без лишних хлопот.",
-  f1t:"Шесть протоколов", f1p:"VMess, VLESS (включая Reality), Trojan, Shadowsocks, Hysteria2 и TUIC — основные узлы работают из коробки.",
-  f2t:"Импорт подписки", f2p:"Вставьте URL подписки или ссылки узлов. Поддерживается Base64, список узлов карточками с видимой задержкой.",
-  f3t:"Импорт pool-filter в одно касание", f3p:"Встроенный вход в пул pool-filter: бесплатные отобранные узлы импортируются в одно касание и управляются рядом с подписками.",
-  f4t:"Маршрутизация по правилам", f4p:"Внутренний и зарубежный трафик разделяются автоматически, push-каналы всегда идут напрямую, правила настраиваются.",
-  notifyTitle:"Надёжность уведомлений", notifySub:"Прокси включён, а уведомления Telegram опаздывают? MeowProxy решает это четырьмя способами:",
-  n1t:"Push-каналы — напрямую", n1p:"Домены APNs, FCM и другие push-домены никогда не попадают в прокси, DNS разрешается локально — уведомления не делают крюк.",
-  n2t:"Переключение без разрывов", n2p:"Смена узла не рвёт существующие соединения, поэтому постоянное соединение Telegram остаётся онлайн.",
-  n3t:"Защита от дёргания узлов", n3p:"Автовыбор с допуском не прыгает между узлами из-за десятков миллисекунд, IP и сессии остаются стабильными.",
-  n4t:"Тихое присутствие", n4p:"На Android уведомление переднего плана имеет низкую важность: без звука и баннеров, живо и ненавязчиво.",
-  footerNote:"Открытый исходный код, в разработке. Ядро интегрировано на базе открытого sing-box."
-}
-};
-const HTML_LANG = {zh:"zh-CN",en:"en",ja:"ja",ko:"ko",ru:"ru"};
-function setLang(lang){
-  const dict = I18N[lang] || I18N.zh;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key = el.getAttribute("data-i18n");
-    if(dict[key]) el.textContent = dict[key];
-  });
-  document.documentElement.lang = HTML_LANG[lang] || "zh-CN";
-  document.title = "MeowProxy — " + dict.tagline;
-  document.querySelectorAll("#langs button").forEach(b=>{
-    b.classList.toggle("active", b.dataset.lang === lang);
-  });
-  try{ localStorage.setItem("meowproxy-lang", lang); }catch(e){}
-}
-document.querySelectorAll("#langs button").forEach(b=>{
-  b.addEventListener("click", ()=>setLang(b.dataset.lang));
-});
-let saved = null;
-try{ saved = localStorage.getItem("meowproxy-lang"); }catch(e){}
-setLang(I18N[saved] ? saved : "zh");
+const I18N={"zh": {"navDownload": "下载", "navInstall": "安装指南", "navHelp": "使用帮助", "navFaq": "常见问题", "navSupport": "帮助与支持", "tagline": "让通知准时到达的代理客户端", "heroSub": "Windows 与 Android 双平台，界面清晰，连接稳定。针对 Telegram 等应用在代理下通知延迟、不响的问题做了专门处理。", "ctaDownload": "下载", "dlTitle": "下载", "dlSub": "客户端正在开发中，首个版本发布后会在这里提供下载。", "winNote": "Windows 10 / 11，安装版与便携版", "andNote": "Android 8.0 及以上，APK 直装", "comingSoon": "Coming Soon · 开发中", "verTitle": "版本", "verSub": "当前开发版本如实标注，不把测试版说成正式版。", "verP": "0.1.0-alpha 是首个测试版（alpha）：界面、订阅导入和规则骨架已完成，内核打包与真机实测还在进行。测试版可能有 bug，不建议当主力客户端长期使用。", "verBadge": "测试版 · 开发中", "featTitle": "功能", "featSub": "够用、清楚、不折腾。", "f1t": "六协议支持", "f1p": "VMess、VLESS（含 Reality）、Trojan、Shadowsocks、Hysteria2、TUIC，主流节点开箱可用。", "f2t": "订阅导入", "f2p": "粘贴订阅链接或节点文本即可导入，支持 Base64 订阅体，节点卡片式列表，延迟一目了然。", "f3t": "pool-filter 一键导入", "f3p": "内置 pool-filter 节点池入口，一键导入免费筛选节点，和你的订阅并排管理。", "f4t": "规则分流", "f4p": "国内外流量自动分流，推送通道永远直连，规则可调，默认配置开箱即用。", "notifyTitle": "通知异常处理", "notifySub": "代理开着，Telegram 通知却迟到？MeowProxy 从四处下手：", "n1t": "推送通道直连", "n1p": "APNs、FCM 等推送域名永不进入代理，DNS 同步本地解析，通知不绕路。", "n2t": "切换节点不断连", "n2p": "更换节点时不掐断现有连接，Telegram 长连接保持在线，消息不中断。", "n3t": "防节点抖动", "n3p": "自动选优带容差，不因几十毫秒的波动频繁跳节点，避免 IP 反复变化打断会话。", "n4t": "安静常驻", "n4p": "Android 前台通知低重要性，无声无横幅，保活不扰人。", "insTitle": "安装指南", "insSub": "第一次装也不怕，跟着一步步点就行。下载还没开放时，先看个眼熟。", "iw1t": "下载后双击安装", "iw1p": "下载 Windows 安装包（.exe），双击打开，按提示点“下一步”装完。便携版不用安装，解压后双击 MeowProxy.exe 就能开。", "iw2t": "蓝色提示别慌：点“仍要运行”", "iw2p": "Windows 可能弹出蓝色 SmartScreen 窗口，说“已保护你的电脑”。这是因为测试版还没买代码签名，不是病毒。点“更多信息”，再点“仍要运行”即可。", "iw3t": "杀毒软件拦截怎么办", "iw3p": "个别杀毒软件会拦未签名程序。确认文件是从本官网或 GitHub 仓库下载的，再在杀毒软件里点“允许”或加入信任。", "iw4t": "第一次打开", "iw4p": "打开后先导入订阅（见下方使用帮助），选一个节点，打开连接开关。系统代理模式不需要管理员权限；TUN 模式可能会请求一次管理员确认，点“是”。", "ia1t": "下载 APK 后点开安装", "ia1p": "在手机浏览器下载 Android 安装包（.apk），下载完点它开始安装。", "ia2t": "允许“未知来源”安装", "ia2p": "手机可能提示“禁止安装未知应用”。这是安卓的安全提醒，因为 APK 不是从应用商店装的。点“设置”，打开“允许此来源安装应用”，再返回继续安装。", "ia3t": "安装时点“继续安装”", "ia3p": "部分手机会再弹风险提示，确认来源是本官网或 GitHub 仓库后，点“继续安装”。", "ia4t": "第一次打开授权 VPN", "ia4p": "第一次连接时，系统会问“允许 MeowProxy 建立 VPN 连接吗”，点“允许/确定”。这是安卓代理的正常授权，不点就连不上。通知栏会出现一个安静的常驻通知，表示正在运行。", "helpTitle": "使用帮助", "helpSub": "导入、选节点、开连接，三步上手。", "hw1": "导入订阅：点“导入”，粘贴订阅链接或节点文本，点确认。也可以点 pool-filter 入口一键导入免费节点。", "hw2": "选节点：在节点卡片列表里看延迟数字，数字越小通常越快，点一张卡片选中它。", "hw3": "开连接：打开电源开关。第一次建议用“规则”模式，国内网站直连、国外走代理。", "hw4": "更新订阅：订阅过期或节点全红时，在订阅页点“更新”，拉取最新节点。", "ha1": "导入订阅：点“导入”，粘贴订阅链接或节点文本，点确认。也可以一键导入 pool-filter 节点。", "ha2": "选节点：点节点卡片选中，优先选延迟低、稳定的。", "ha3": "开连接：点连接开关，系统弹 VPN 授权时点“允许”。状态栏出现钥匙图标就是连上了。", "ha4": "断开与切换：再点开关断开；换节点直接点另一张卡片，不用先断开，现有连接不会被掐断。", "modeRuleT": "规则模式（推荐）", "modeRuleP": "国内流量直连、国外流量走代理，推送通道永远直连。日常使用选这个。", "modeGlobalT": "全局模式", "modeGlobalP": "所有流量都走代理。适合某个应用在规则模式下不走代理时临时用，速度可能变慢。", "modeDirectT": "直连模式", "modeDirectP": "所有流量不走代理，等于暂停代理但不退出应用。排查问题时用。", "faqTitle": "常见问题", "faqSub": "先看这里，多数问题不用等回复。", "q1": "开了代理，Telegram 通知还是延迟怎么办？", "a1": "先确认用的是规则模式，并已更新到最新版。MeowProxy 已让推送通道直连、换节点不断连；如果仍延迟，检查手机是否把 Telegram 的后台/自启动关了，或节点本身不稳定，换一个延迟低的节点再试。", "q2": "订阅导入失败怎么办？", "a2": "检查链接是否完整复制（不要多空格、不要漏字符），网络是否能打开订阅地址。也可以把订阅内容整段粘贴导入。仍失败时，把报错截图和订阅类型（不要发完整订阅链接）发到 GitHub Issues。", "q3": "连上了但打不开网站怎么办？", "a3": "先换一个节点，再试规则/全局模式切换。确认系统时间准确。Windows 检查系统代理是否被其他软件占用；Android 检查 VPN 授权是否被撤销。都正常仍打不开，可能是节点已失效，更新订阅。", "q4": "测速数字不准、延迟看着低却很慢？", "a4": "测速是到节点的连接延迟，不等于实际下载速度，也受当时网络波动影响。以打开网页和视频的实际体验为准，多换几个节点比较。", "q5": "有没有 iOS 版？", "a5": "暂时没有。iOS 需要 Mac 编译、开发者账号和苹果的网络扩展审核，成本高。MeowProxy 先做好 Windows 和 Android，iOS 用户可继续用现有客户端，并使用 pool-filter 节点池。", "supTitle": "帮助与支持", "supSub": "遇到问题、发现 bug、想要新功能，都到 GitHub Issues 说。", "supP": "提问时请写清：系统（Windows/Android 及版本）、MeowProxy 版本、做了什么、出现了什么、报错截图。不要贴完整订阅链接、节点密码或任何 token。", "supBtn": "去 GitHub Issues 提问", "donTitle": "请作者喝杯奶茶", "donP": "MeowProxy 免费开源。如果它帮到了你，欢迎自愿打赏，多少都是心意，不打赏也完全没关系。", "copyBtn": "复制地址", "donWarn": "请务必选择 TRC20 网络转账，选错网络资产可能找不回来。打赏前请核对地址首尾字符。", "footOrg": "GitHub 组织", "footRepo": "客户端仓库", "footerNote": "开源项目，开发中。内核基于开源 sing-box 集成。"}, "en": {"navDownload": "Download", "navInstall": "Install guide", "navHelp": "Help", "navFaq": "FAQ", "navSupport": "Support", "tagline": "The proxy client that keeps your notifications on time", "heroSub": "For Windows and Android. A clear interface, a stable connection, and dedicated handling for delayed or missing Telegram notifications behind a proxy.", "ctaDownload": "Download", "dlTitle": "Download", "dlSub": "The client is in development. Downloads will appear here with the first release.", "winNote": "Windows 10 / 11, installer and portable builds", "andNote": "Android 8.0+, direct APK", "comingSoon": "Coming Soon · In development", "verTitle": "Version", "verSub": "The current build is labeled honestly — a test build is not a release.", "verP": "0.1.0-alpha is the first alpha test build: interface, subscription import and routing skeleton are done; core packaging and on-device testing are still in progress. Expect bugs; do not rely on it as your main client yet.", "verBadge": "Alpha · In development", "featTitle": "Features", "featSub": "Capable, clear, no fuss.", "f1t": "Six protocols", "f1p": "VMess, VLESS (incl. Reality), Trojan, Shadowsocks, Hysteria2 and TUIC — mainstream nodes work out of the box.", "f2t": "Subscription import", "f2p": "Paste a subscription URL or node links to import. Base64 bodies supported, card-style list with visible latency.", "f3t": "pool-filter one-tap import", "f3p": "Built-in pool-filter entry: import free screened nodes in one tap, managed alongside your subscriptions.", "f4t": "Rule-based routing", "f4p": "Domestic and overseas traffic split automatically, push channels always direct, adjustable rules with sane defaults.", "notifyTitle": "Notification reliability", "notifySub": "Proxy on, but Telegram notifications arrive late? Four fixes:", "n1t": "Push channels go direct", "n1p": "APNs, FCM and other push domains never enter the proxy, with local DNS — notifications take no detour.", "n2t": "Switching without disconnects", "n2p": "Changing nodes does not cut existing connections, so Telegram stays online.", "n3t": "Anti-flapping selection", "n3p": "Auto-selection with tolerance avoids hopping nodes over small latency changes, keeping IP and sessions stable.", "n4t": "Quiet presence", "n4p": "Android foreground notification is low-importance: silent, no banners.", "insTitle": "Install guide", "insSub": "First time? Just follow the steps. While downloads are not open yet, get familiar first.", "iw1t": "Double-click to install", "iw1p": "Download the Windows installer (.exe), double-click it and click through Next. The portable build needs no install: unzip and run MeowProxy.exe.", "iw2t": "Blue warning? Click “Run anyway”", "iw2p": "Windows SmartScreen may say it protected your PC. That is because this test build has no paid code signature yet, not because it is a virus. Click “More info”, then “Run anyway”.", "iw3t": "If antivirus blocks it", "iw3p": "Some antivirus tools block unsigned apps. Confirm the file came from this site or the GitHub repo, then allow/trust it in your antivirus.", "iw4t": "First launch", "iw4p": "Import a subscription (see Help below), pick a node, turn the connection on. System-proxy mode needs no admin rights; TUN mode may ask once for administrator confirmation — click Yes.", "ia1t": "Open the APK to install", "ia1p": "Download the Android package (.apk) in your phone browser, then tap it to install.", "ia2t": "Allow installs from this source", "ia2p": "Android may block unknown apps because the APK is not from an app store. Tap Settings, allow installs from this source, then go back and continue.", "ia3t": "Tap “Install anyway”", "ia3p": "Some phones show another risk prompt. After confirming the source is this site or the GitHub repo, tap Install anyway / Continue.", "ia4t": "Allow the VPN on first connect", "ia4p": "On first connection Android asks to allow MeowProxy to set up a VPN — tap Allow/OK. This is normal for proxy apps; without it, it cannot connect. A quiet persistent notification shows it is running.", "helpTitle": "How to use", "helpSub": "Import, pick a node, connect — three steps.", "hw1": "Import: click Import, paste a subscription URL or node links, confirm. Or use the pool-filter entry for free nodes.", "hw2": "Pick a node: lower latency numbers are usually faster. Click a card to select it.", "hw3": "Connect: turn the power switch on. Start with Rule mode: domestic sites direct, overseas via proxy.", "hw4": "Update: if nodes all fail, update the subscription to fetch fresh nodes.", "ha1": "Import: tap Import, paste a subscription URL or node links, confirm. Or import pool-filter nodes in one tap.", "ha2": "Pick a node: tap a card; prefer low, stable latency.", "ha3": "Connect: tap the switch and allow the VPN prompt. A key icon in the status bar means connected.", "ha4": "Disconnect / switch: tap the switch again to disconnect; tap another card to switch without disconnecting first.", "modeRuleT": "Rule mode (recommended)", "modeRuleP": "Domestic traffic direct, overseas via proxy, push always direct. Use this daily.", "modeGlobalT": "Global mode", "modeGlobalP": "All traffic via proxy. Use temporarily when an app bypasses the proxy in Rule mode; may be slower.", "modeDirectT": "Direct mode", "modeDirectP": "No traffic via proxy — pauses proxying without quitting. Useful for troubleshooting.", "faqTitle": "FAQ", "faqSub": "Check here first; most issues need no waiting.", "q1": "Telegram notifications are still delayed. What now?", "a1": "Use Rule mode and the latest build. Push already goes direct and switching keeps connections. Also check that Telegram background/autostart is not disabled by the phone, and try a lower-latency node.", "q2": "Subscription import failed. What now?", "a2": "Check the link is copied completely with no extra spaces, and that the subscription URL opens. You can also paste the subscription body text. If it still fails, post the error screenshot and subscription type on GitHub Issues — never the full subscription link.", "q3": "Connected but websites won't open?", "a3": "Try another node and switch Rule/Global. Check the system clock. On Windows, check no other app holds the system proxy; on Android, check VPN permission. If still broken, the node may be dead — update the subscription.", "q4": "Latency looks low but it feels slow?", "a4": "Latency test measures connection delay to the node, not download speed, and varies with the network. Judge by real browsing/video and compare a few nodes.", "q5": "Is there an iOS version?", "a5": "Not yet. iOS needs a Mac, a developer account and Apple's network-extension review, which is costly. MeowProxy focuses on Windows and Android first; iOS users can keep their current client with the pool-filter node pool.", "supTitle": "Help & support", "supSub": "Problems, bugs and feature requests all go to GitHub Issues.", "supP": "Include: OS (Windows/Android + version), MeowProxy version, what you did, what happened, and error screenshots. Never post full subscription links, node passwords or tokens.", "supBtn": "Ask on GitHub Issues", "donTitle": "Buy the author a milk tea", "donP": "MeowProxy is free and open source. If it helped you, a voluntary tip is welcome — any amount, and no tip is perfectly fine too.", "copyBtn": "Copy address", "donWarn": "Make sure to choose the TRC20 network; sending on the wrong network may lose the funds. Check the first and last characters before sending.", "footOrg": "GitHub organization", "footRepo": "Client repository", "footerNote": "Open source, in development. Core integration based on the open-source sing-box."}, "ja": {"navDownload": "ダウンロード", "navInstall": "インストール", "navHelp": "使い方", "navFaq": "よくある質問", "navSupport": "サポート", "tagline": "通知を時間どおりに届けるプロキシクライアント", "heroSub": "Windows と Android 対応。見やすい画面と安定した接続に加え、Telegram の通知が遅れる問題へ専用の対策を入れています。", "ctaDownload": "ダウンロード", "dlTitle": "ダウンロード", "dlSub": "現在開発中です。最初のリリースとあわせて配布します。", "winNote": "Windows 10 / 11、インストーラー版とポータブル版", "andNote": "Android 8.0 以降、APK 直接配布", "comingSoon": "Coming Soon · 開発中", "verTitle": "バージョン", "verSub": "テスト版を正式版とは言いません。正直に表示します。", "verP": "0.1.0-alpha は最初のテスト版です。画面・取り込み・ルールの骨格はできていますが、コア同梱と実機テストは進行中です。バグがあり得るため、メイン用途にはまだ向きません。", "verBadge": "テスト版 · 開発中", "featTitle": "機能", "featSub": "十分で、わかりやすく、手間いらず。", "f1t": "6 プロトコル対応", "f1p": "VMess、VLESS（Reality 含む）、Trojan、Shadowsocks、Hysteria2、TUIC。", "f2t": "サブスクリプション取り込み", "f2p": "URL やノードリンクを貼るだけ。Base64 対応、カード型リストで遅延が見えます。", "f3t": "pool-filter ワンタップ取り込み", "f3p": "無料の選別済みノードをワンタップで取り込み、購読と並べて管理できます。", "f4t": "ルール分流", "f4p": "国内外を自動で振り分け、プッシュ経路は常に直結。", "notifyTitle": "通知異常への対策", "notifySub": "プロキシで Telegram の通知が遅れる原因に 4 つで対処します。", "n1t": "プッシュ経路は直結", "n1p": "APNs や FCM はプロキシに入れず、DNS もローカル解決します。", "n2t": "切替で切断しない", "n2p": "ノードを替えても既存接続は切らず、Telegram を維持します。", "n3t": "ばたつき防止", "n3p": "自動選択に許容差を持たせ、IP とセッションを安定させます。", "n4t": "静かな常駐", "n4p": "Android の通知は低重要度で無音・バナーなし。", "insTitle": "インストールガイド", "insSub": "初めてでも手順どおりで大丈夫です。配布前は下見としてどうぞ。", "iw1t": "ダブルクリックでインストール", "iw1p": "Windows インストーラー（.exe）をダウンロードしてダブルクリックし、「次へ」で進めます。ポータブル版は解凍して MeowProxy.exe を開くだけです。", "iw2t": "青い警告は「実行」を選ぶ", "iw2p": "SmartScreen が「PC を保護しました」と出すことがあります。テスト版に有料の署名がないためで、ウイルスではありません。「詳細情報」→「実行」を押してください。", "iw3t": "ウイルス対策に止められたら", "iw3p": "未署名アプリを止めるソフトがあります。本サイトか GitHub から入手したことを確認し、許可／信頼に追加してください。", "iw4t": "初回起動", "iw4p": "購読を取り込み（下の使い方参照）、ノードを選んで接続をオンにします。TUN モードでは管理者確認が一度出ることがあります。", "ia1t": "APK を開いてインストール", "ia1p": "スマホのブラウザで APK をダウンロードし、タップしてインストールします。", "ia2t": "この提供元を許可する", "ia2p": "ストア外のため「不明なアプリ」が止められることがあります。「設定」でこの提供元からのインストールを許可し、戻って続けてください。", "ia3t": "「インストールを続行」", "ia3p": "再度警告が出たら、入手元が本サイトか GitHub であることを確認して続行してください。", "ia4t": "初回に VPN を許可", "ia4p": "初回接続時に「VPN 接続を許可しますか」と出たら許可してください。プロキシアプリでは正常な確認で、許可しないと接続できません。", "helpTitle": "使い方", "helpSub": "取り込み、選択、接続の 3 ステップ。", "hw1": "取り込み：「インポート」で URL やノードリンクを貼って確定。pool-filter から無料ノードも入れられます。", "hw2": "ノード選択：遅延の数字が小さいほど速い傾向です。カードをクリックして選びます。", "hw3": "接続：電源スイッチをオン。まずはルールモードがおすすめです。", "hw4": "更新：全ノードが失敗したら購読を更新してください。", "ha1": "取り込み：「インポート」で URL やリンクを貼って確定。pool-filter もワンタップです。", "ha2": "ノード選択：カードをタップ。遅延が低く安定したものを。", "ha3": "接続：スイッチをタップし VPN を許可。ステータスバーに鍵アイコンが出れば接続中です。", "ha4": "切断・切替：スイッチで切断。切替は別のカードをタップするだけで、既存接続は切れません。", "modeRuleT": "ルールモード（推奨）", "modeRuleP": "国内は直結、海外はプロキシ、プッシュは常に直結。日常用です。", "modeGlobalT": "グローバルモード", "modeGlobalP": "全通信をプロキシ経由にします。一時的な利用向けで、遅くなることがあります。", "modeDirectT": "直結モード", "modeDirectP": "全通信を直結にし、終了せずに一時停止します。切り分け用です。", "faqTitle": "よくある質問", "faqSub": "まずここを確認してください。", "q1": "Telegram の通知がまだ遅れます", "a1": "ルールモードと最新版を確認してください。プッシュ直結と切替時維持は実装済みです。スマホが Telegram のバックグラウンドを止めていないか、ノードが不安定でないかも確認し、遅延の低いノードを試してください。", "q2": "購読の取り込みに失敗します", "a2": "リンクが欠けていないか、余分な空白がないか、URL が開けるか確認してください。本文の貼り付けも可能です。解決しなければ、購読リンク全体は貼らず、エラー画面と種類を GitHub Issues へ。", "q3": "接続できてもサイトが開けません", "a3": "別のノードとルール／グローバル切替を試し、時計が正確か確認してください。Windows は他ソフトのシステムプロキシ占有、Android は VPN 許可を確認。だめならノード失効の可能性があり、購読更新を。", "q4": "遅延は低いのに遅く感じます", "a4": "遅延測定はノードまでの接続遅延で、ダウンロード速度ではありません。実際の閲覧や動画で比べ、複数ノードを試してください。", "q5": "iOS 版はありますか", "a5": "まだありません。iOS は Mac、開発者アカウント、Apple の審査が必要で費用がかかります。まず Windows と Android を仕上げます。iOS では既存クライアントと pool-filter をご利用ください。", "supTitle": "ヘルプとサポート", "supSub": "問題・バグ・要望は GitHub Issues へどうぞ。", "supP": "OS とバージョン、MeowProxy のバージョン、操作、症状、エラー画面を書いてください。購読リンク全体、パスワード、トークンは貼らないでください。", "supBtn": "GitHub Issues で質問", "donTitle": "作者にミルクティーを", "donP": "MeowProxy は無料のオープンソースです。役に立ったら任意の寄付を歓迎します。寄付なしでも問題ありません。", "copyBtn": "アドレスをコピー", "donWarn": "必ず TRC20 ネットワークを選んでください。間違えると資産を失う可能性があります。送金前に先頭と末尾を確認してください。", "footOrg": "GitHub 組織", "footRepo": "クライアントリポジトリ", "footerNote": "オープンソース、開発中。コアは sing-box を統合しています。"}, "ko": {"navDownload": "다운로드", "navInstall": "설치 가이드", "navHelp": "사용 도움말", "navFaq": "자주 묻는 질문", "navSupport": "도움말 및 지원", "tagline": "알림이 제시간에 도착하는 프록시 클라이언트", "heroSub": "Windows와 Android를 지원합니다. 깔끔한 화면과 안정적인 연결, Telegram 알림 지연에 대한 전용 처리를 담았습니다.", "ctaDownload": "다운로드", "dlTitle": "다운로드", "dlSub": "현재 개발 중입니다. 첫 릴리스와 함께 제공합니다.", "winNote": "Windows 10 / 11, 설치판과 포터블판", "andNote": "Android 8.0 이상, APK 직접 설치", "comingSoon": "Coming Soon · 개발 중", "verTitle": "버전", "verSub": "테스트 빌드를 정식판이라 하지 않고 정직하게 표시합니다.", "verP": "0.1.0-alpha는 첫 테스트 빌드입니다. 화면, 가져오기, 규칙 골격은 완성됐고 코어 패키징과 실기기 테스트가 진행 중입니다. 버그가 있을 수 있어 주력 클라이언트로는 아직 이릅니다.", "verBadge": "테스트판 · 개발 중", "featTitle": "기능", "featSub": "충분하고, 명확하고, 번거롭지 않게.", "f1t": "6개 프로토콜 지원", "f1p": "VMess, VLESS(Reality 포함), Trojan, Shadowsocks, Hysteria2, TUIC.", "f2t": "구독 가져오기", "f2p": "URL이나 노드 링크를 붙여넣으면 됩니다. Base64 지원, 카드형 목록에서 지연 확인.", "f3t": "pool-filter 원탭 가져오기", "f3p": "무료 선별 노드를 한 번에 가져와 구독과 나란히 관리하세요.", "f4t": "규칙 기반 분기", "f4p": "국내외 트래픽 자동 분리, 푸시 채널은 항상 직접 연결.", "notifyTitle": "알림 이상 처리", "notifySub": "프록시에서 Telegram 알림이 늦는 문제를 네 가지로 해결합니다.", "n1t": "푸시 채널 직접 연결", "n1p": "APNs, FCM은 프록시에 넣지 않고 DNS도 로컬에서 해석합니다.", "n2t": "전환해도 끊기지 않음", "n2p": "노드를 바꿔도 기존 연결을 끊지 않아 Telegram이 유지됩니다.", "n3t": "노드 흔들림 방지", "n3p": "자동 선택에 허용 오차를 두어 IP와 세션을 안정시킵니다.", "n4t": "조용한 상주", "n4p": "Android 알림은 낮은 중요도로 무음, 배너 없음.", "insTitle": "설치 가이드", "insSub": "처음이어도 순서대로 누르면 됩니다. 다운로드 전에는 미리 봐 두세요.", "iw1t": "더블클릭으로 설치", "iw1p": "Windows 설치 파일(.exe)을 내려받아 더블클릭하고 다음을 눌러 설치하세요. 포터블판은 압축을 풀고 MeowProxy.exe를 열면 됩니다.", "iw2t": "파란 경고에서는 “실행” 선택", "iw2p": "SmartScreen이 PC를 보호했다고 할 수 있습니다. 테스트판에 유료 서명이 없어서이며 바이러스가 아닙니다. “추가 정보” 후 “실행”을 누르세요.", "iw3t": "백신이 막으면", "iw3p": "서명 없는 앱을 막는 백신이 있습니다. 이 사이트나 GitHub에서 받았는지 확인한 뒤 허용/신뢰에 추가하세요.", "iw4t": "첫 실행", "iw4p": "구독을 가져오고(아래 도움말) 노드를 골라 연결을 켜세요. TUN 모드는 관리자 확인이 한 번 나올 수 있습니다.", "ia1t": "APK를 열어 설치", "ia1p": "휴대폰 브라우저로 APK를 내려받고 눌러 설치하세요.", "ia2t": "이 출처 허용", "ia2p": "스토어 밖 설치라 알 수 없는 앱이 차단될 수 있습니다. 설정에서 이 출처의 설치를 허용하고 돌아와 계속하세요.", "ia3t": "“계속 설치” 누르기", "ia3p": "경고가 또 나오면 출처가 이 사이트나 GitHub인지 확인한 뒤 계속 설치하세요.", "ia4t": "첫 연결 시 VPN 허용", "ia4p": "처음 연결할 때 VPN 연결 허용을 묻습니다. 허용을 누르세요. 프록시 앱의 정상 절차이며 허용하지 않으면 연결되지 않습니다.", "helpTitle": "사용 도움말", "helpSub": "가져오기, 선택, 연결 세 단계.", "hw1": "가져오기: 가져오기를 눌러 URL이나 노드 링크를 붙여넣고 확인하세요. pool-filter 무료 노드도 가능합니다.", "hw2": "노드 선택: 지연 숫자가 작을수록 보통 빠릅니다. 카드를 클릭해 선택하세요.", "hw3": "연결: 전원 스위치를 켜세요. 처음에는 규칙 모드를 추천합니다.", "hw4": "업데이트: 노드가 모두 실패하면 구독을 업데이트하세요.", "ha1": "가져오기: 가져오기를 눌러 URL이나 링크를 붙여넣고 확인하세요. pool-filter도 원탭입니다.", "ha2": "노드 선택: 카드를 누르세요. 지연이 낮고 안정적인 노드를 고르세요.", "ha3": "연결: 스위치를 누르고 VPN을 허용하세요. 상태 표시줄 열쇠 아이콘이 연결 표시입니다.", "ha4": "끊기/전환: 스위치로 끊고, 전환은 다른 카드를 누르면 됩니다. 기존 연결은 끊기지 않습니다.", "modeRuleT": "규칙 모드(추천)", "modeRuleP": "국내 직접, 해외 프록시, 푸시는 항상 직접. 일상용입니다.", "modeGlobalT": "글로벌 모드", "modeGlobalP": "모든 트래픽을 프록시로 보냅니다. 임시용이며 느려질 수 있습니다.", "modeDirectT": "직접 모드", "modeDirectP": "모든 트래픽 직접 연결로 종료 없이 일시정지합니다. 문제 확인용입니다.", "faqTitle": "자주 묻는 질문", "faqSub": "먼저 여기서 확인하세요.", "q1": "Telegram 알림이 여전히 늦어요", "a1": "규칙 모드와 최신 빌드를 확인하세요. 푸시 직접 연결과 전환 유지가 적용돼 있습니다. 휴대폰이 Telegram 백그라운드를 막는지, 노드가 불안정한지도 확인하고 지연 낮은 노드를 써 보세요.", "q2": "구독 가져오기가 실패해요", "a2": "링크가 온전한지, 공백이 없는지, URL이 열리는지 확인하세요. 본문 붙여넣기도 됩니다. 안 되면 전체 구독 링크는 올리지 말고 오류 화면과 종류를 GitHub Issues에 올려 주세요.", "q3": "연결됐는데 사이트가 안 열려요", "a3": "다른 노드와 규칙/글로벌 전환을 시도하고 시스템 시간이 정확한지 보세요. Windows는 다른 앱의 시스템 프록시 점유, Android는 VPN 권한을 확인하세요. 그래도 안 되면 노드 만료일 수 있어 구독을 업데이트하세요.", "q4": "지연은 낮은데 느리게 느껴져요", "a4": "지연 측정은 노드까지의 연결 지연이지 다운로드 속도가 아닙니다. 실제 웹/영상으로 비교하고 여러 노드를 써 보세요.", "q5": "iOS 버전이 있나요?", "a5": "아직 없습니다. iOS는 Mac, 개발자 계정, Apple 심사가 필요해 비용이 큽니다. 먼저 Windows와 Android를 완성합니다. iOS에서는 기존 클라이언트와 pool-filter를 이용해 주세요.", "supTitle": "도움말 및 지원", "supSub": "문제, 버그, 기능 요청은 GitHub Issues로 보내 주세요.", "supP": "OS와 버전, MeowProxy 버전, 한 작업, 증상, 오류 화면을 적어 주세요. 전체 구독 링크, 비밀번호, 토큰은 올리지 마세요.", "supBtn": "GitHub Issues에서 질문", "donTitle": "개발자에게 밀크티 한 잔", "donP": "MeowProxy는 무료 오픈소스입니다. 도움이 되었다면 자발적 후원을 환영합니다. 후원하지 않아도 괜찮습니다.", "copyBtn": "주소 복사", "donWarn": "반드시 TRC20 네트워크를 선택하세요. 잘못 보내면 자산을 잃을 수 있습니다. 보내기 전 앞뒤 문자를 확인하세요.", "footOrg": "GitHub 조직", "footRepo": "클라이언트 저장소", "footerNote": "오픈소스, 개발 중. 코어는 sing-box를 통합했습니다."}, "ru": {"navDownload": "Скачать", "navInstall": "Установка", "navHelp": "Справка", "navFaq": "Вопросы", "navSupport": "Поддержка", "tagline": "Прокси-клиент, с которым уведомления приходят вовремя", "heroSub": "Для Windows и Android. Понятный интерфейс, стабильное соединение и обработка задержек уведомлений Telegram за прокси.", "ctaDownload": "Скачать", "dlTitle": "Скачать", "dlSub": "Клиент в разработке. Ссылки появятся с первым релизом.", "winNote": "Windows 10 / 11, установщик и портативная версия", "andNote": "Android 8.0+, прямой APK", "comingSoon": "Coming Soon · В разработке", "verTitle": "Версия", "verSub": "Тестовая сборка честно обозначена и не выдаётся за релиз.", "verP": "0.1.0-alpha — первая тестовая сборка: интерфейс, импорт и каркас правил готовы; упаковка ядра и тесты на устройствах ещё идут. Возможны ошибки, основным клиентом пока не делайте.", "verBadge": "Alpha · В разработке", "featTitle": "Возможности", "featSub": "Достаточно, понятно, без хлопот.", "f1t": "Шесть протоколов", "f1p": "VMess, VLESS (включая Reality), Trojan, Shadowsocks, Hysteria2 и TUIC.", "f2t": "Импорт подписки", "f2p": "Вставьте URL или ссылки узлов. Поддержка Base64, список карточками с задержкой.", "f3t": "Импорт pool-filter в одно касание", "f3p": "Бесплатные отобранные узлы импортируются в одно касание рядом с подписками.", "f4t": "Маршрутизация по правилам", "f4p": "Внутренний и зарубежный трафик разделяются, push всегда напрямую.", "notifyTitle": "Надёжность уведомлений", "notifySub": "Уведомления Telegram опаздывают за прокси? Четыре решения:", "n1t": "Push-каналы напрямую", "n1p": "APNs и FCM не попадают в прокси, DNS разрешается локально.", "n2t": "Переключение без разрывов", "n2p": "Смена узла не рвёт соединения, Telegram остаётся онлайн.", "n3t": "Защита от дёргания", "n3p": "Автовыбор с допуском стабилизирует IP и сессии.", "n4t": "Тихое присутствие", "n4p": "Уведомление Android низкой важности: без звука и баннеров.", "insTitle": "Руководство по установке", "insSub": "Впервые? Просто идите по шагам. Пока загрузки закрыты, ознакомьтесь заранее.", "iw1t": "Установка двойным щелчком", "iw1p": "Скачайте установщик Windows (.exe), откройте двойным щелчком и нажимайте «Далее». Портативная версия не требует установки: распакуйте и запустите MeowProxy.exe.", "iw2t": "Синее предупреждение — «Выполнить»", "iw2p": "SmartScreen может сообщить о защите ПК. Причина — у тестовой сборки пока нет платной подписи, а не вирус. Нажмите «Подробнее», затем «Выполнить в любом случае».", "iw3t": "Если блокирует антивирус", "iw3p": "Некоторые антивирусы блокируют неподписанные приложения. Убедитесь, что файл с этого сайта или GitHub, и разрешите его в антивирусе.", "iw4t": "Первый запуск", "iw4p": "Импортируйте подписку (справка ниже), выберите узел и включите соединение. Режим TUN может один раз попросить права администратора.", "ia1t": "Откройте APK для установки", "ia1p": "Скачайте APK в браузере телефона и нажмите на файл.", "ia2t": "Разрешите установку из источника", "ia2p": "Android может блокировать неизвестные приложения вне магазина. В настройках разрешите установку из этого источника и вернитесь к установке.", "ia3t": "Нажмите «Установить всё равно»", "ia3p": "Если появится ещё предупреждение, проверьте источник — этот сайт или GitHub — и продолжите.", "ia4t": "Разрешите VPN при первом подключении", "ia4p": "Android спросит разрешение на VPN-соединение — нажмите «Разрешить». Это нормально для прокси; без разрешения подключения не будет.", "helpTitle": "Как пользоваться", "helpSub": "Импорт, выбор узла, подключение — три шага.", "hw1": "Импорт: нажмите «Импорт», вставьте URL подписки или ссылки узлов. Можно также импортировать бесплатные узлы pool-filter.", "hw2": "Выбор узла: меньшая задержка обычно быстрее. Нажмите карточку.", "hw3": "Подключение: включите переключатель. Начните с режима правил.", "hw4": "Обновление: если все узлы не работают, обновите подписку.", "ha1": "Импорт: нажмите «Импорт» и вставьте URL или ссылки. pool-filter — в одно касание.", "ha2": "Выбор узла: нажмите карточку с низкой стабильной задержкой.", "ha3": "Подключение: нажмите переключатель и разрешите VPN. Значок ключа означает подключение.", "ha4": "Отключение и смена: переключатель отключает; смена — нажатие другой карточки без разрыва соединений.", "modeRuleT": "Режим правил (рекомендуется)", "modeRuleP": "Внутренний трафик напрямую, зарубежный через прокси, push всегда напрямую.", "modeGlobalT": "Глобальный режим", "modeGlobalP": "Весь трафик через прокси. Временно, может быть медленнее.", "modeDirectT": "Прямой режим", "modeDirectP": "Весь трафик напрямую — пауза без выхода. Для диагностики.", "faqTitle": "Частые вопросы", "faqSub": "Сначала проверьте здесь.", "q1": "Уведомления Telegram всё ещё опаздывают", "a1": "Проверьте режим правил и последнюю сборку. Push уже идёт напрямую, переключение не рвёт соединения. Проверьте, не запрещён ли Telegram фон, и попробуйте узел с меньшей задержкой.", "q2": "Импорт подписки не удался", "a2": "Проверьте полноту ссылки, отсутствие пробелов и доступность URL. Можно вставить текст подписки. Если не поможет, опубликуйте скриншот ошибки и тип подписки в GitHub Issues — без полной ссылки.", "q3": "Подключено, но сайты не открываются", "a3": "Попробуйте другой узел и смену режима, проверьте часы. В Windows — не занят ли системный прокси, в Android — разрешение VPN. Если не помогло, узел мог умереть: обновите подписку.", "q4": "Задержка низкая, а ощущается медленно", "a4": "Тест измеряет задержку до узла, а не скорость загрузки. Сравнивайте по реальному вебу и видео на нескольких узлах.", "q5": "Есть ли версия для iOS?", "a5": "Пока нет. iOS требует Mac, аккаунт разработчика и проверку Apple, что дорого. Сначала Windows и Android; на iOS используйте текущий клиент и пул pool-filter.", "supTitle": "Помощь и поддержка", "supSub": "Проблемы, ошибки и пожелания — в GitHub Issues.", "supP": "Укажите ОС и версию, версию MeowProxy, действия, симптом и скриншоты ошибок. Не публикуйте полные ссылки подписок, пароли и токены.", "supBtn": "Задать вопрос в GitHub Issues", "donTitle": "Угостить автора молочным чаем", "donP": "MeowProxy бесплатен и открыт. Если помог, добровольный донат приветствуется; без доната тоже всё в порядке.", "copyBtn": "Скопировать адрес", "donWarn": "Обязательно выбирайте сеть TRC20: другая сеть может привести к потере средств. Проверьте первые и последние символы.", "footOrg": "Организация GitHub", "footRepo": "Репозиторий клиента", "footerNote": "Открытый код, в разработке. Ядро на базе sing-box."}};
+
+const HTML_LANG={zh:"zh-CN",en:"en",ja:"ja",ko:"ko",ru:"ru"};
+let curLang="zh";
+function setLang(lang){const dict=I18N[lang]||I18N.zh;curLang=lang;
+document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(dict[k])el.textContent=dict[k];});
+document.documentElement.lang=HTML_LANG[lang]||"zh-CN";document.title="MeowProxy — "+dict.tagline;
+document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+try{localStorage.setItem("meowproxy-lang",lang);}catch(e){}}
+document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const addr=document.getElementById("usdtAddr").textContent.trim();
+ try{await navigator.clipboard.writeText(addr);}catch(e){
+  const t=document.createElement("textarea");t.value=addr;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+ const btn=document.getElementById("copyBtn");const old=btn.textContent;btn.textContent="✓";
+ setTimeout(()=>{btn.textContent=(I18N[curLang]||I18N.zh).copyBtn;},1500);});
+let saved=null;try{saved=localStorage.getItem("meowproxy-lang");}catch(e){}
+setLang(I18N[saved]?saved:"zh");
 </script>
 </body>
 </html>
