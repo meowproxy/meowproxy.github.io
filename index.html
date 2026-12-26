@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeowProxy — 让通知准时到达的代理客户端</title>
+<meta name="description" content="MeowProxy: Windows / Android 代理客户端，六协议支持、订阅导入、通知异常处理。">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{
+  --bg:#14101a; --bg2:#1d1626; --card:#241b31; --line:#382a4a;
+  --text:#f5eef4; --muted:#b8a6c4; --pink:#ff8fb8; --pink2:#ffc2d6; --white:#fff7fa;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--pink);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(20,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.nav img{width:36px;height:36px;border-radius:9px}
+.nav .brand{font-weight:700;font-size:18px;color:var(--white);margin-right:auto}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:4px 12px;font-size:13px;cursor:pointer;transition:.15s}
+.langs button:hover{color:var(--white);border-color:var(--pink)}
+.langs button.active{background:var(--pink);border-color:var(--pink);color:#2a1220;font-weight:600}
+.hero{text-align:center;padding:72px 0 56px}
+.hero img.logo{width:160px;height:160px;border-radius:36px;box-shadow:0 18px 48px rgba(255,143,184,.28)}
+.hero h1{font-size:48px;margin:26px 0 8px;letter-spacing:.5px;color:var(--white)}
+.hero .tagline{font-size:20px;color:var(--pink2)}
+.hero .sub{color:var(--muted);max-width:620px;margin:16px auto 0}
+.hero .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 26px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.primary{background:var(--pink);color:#2a1220}
+.btn.primary:hover{background:var(--pink2);text-decoration:none}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--pink);text-decoration:none}
+section{padding:44px 0}
+h2{font-size:27px;color:var(--white);margin-bottom:8px}
+.section-sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:17px;color:var(--pink2);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.dl .card{text-align:center;padding:32px 24px}
+.dl .os{font-size:21px;font-weight:700;color:var(--white)}
+.dl .note{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.badge{display:inline-block;background:rgba(255,143,184,.14);border:1px solid var(--pink);color:var(--pink2);
+  border-radius:999px;padding:5px 16px;font-size:13px;font-weight:600}
+ol.steps{list-style:none;counter-reset:step;display:grid;gap:14px}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 20px 68px;position:relative}
+ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;
+  width:32px;height:32px;border-radius:50%;background:var(--pink);color:#2a1220;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.steps h3{font-size:16px;color:var(--white);margin-bottom:4px}
+ol.steps p{color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:560px){
+  .hero{padding:48px 0 40px}.hero h1{font-size:36px}.hero img.logo{width:128px;height:128px}
+  .hero .tagline{font-size:17px}h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <img src="logo.png" alt="MeowProxy">
+    <span class="brand">MeowProxy</span>
+    <nav class="langs" id="langs">
+      <button data-lang="zh" class="active">中文</button>
+      <button data-lang="en">English</button>
+      <button data-lang="ja">日本語</button>
+      <button data-lang="ko">한국어</button>
+      <button data-lang="ru">Русский</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="logo" src="logo.png" alt="MeowProxy Logo">
+    <h1>MeowProxy</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <p class="sub" data-i18n="heroSub"></p>
+    <div class="cta">
+      <a class="btn primary" href="#download" data-i18n="ctaDownload"></a>
+      <a class="btn ghost" href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <section id="download">
+    <h2 data-i18n="dlTitle"></h2>
+    <p class="section-sub" data-i18n="dlSub"></p>
+    <div class="dl">
+      <div class="card">
+        <div class="os">Windows</div>
+        <p class="note" data-i18n="winNote"></p>
+        <span class="badge" data-i18n="comingSoon"></span>
+      </div>
+      <div class="card">
+        <div class="os">Android</div>
+        <p class="note" data-i18n="andNote"></p>
+        <span class="badge" data-i18n="comingSoon"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 data-i18n="featTitle"></h2>
+    <p class="section-sub" data-i18n="featSub"></p>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="f1t"></h3><p data-i18n="f1p"></p></div>
+      <div class="card"><h3 data-i18n="f2t"></h3><p data-i18n="f2p"></p></div>
+      <div class="card"><h3 data-i18n="f3t"></h3><p data-i18n="f3p"></p></div>
+      <div class="card"><h3 data-i18n="f4t"></h3><p data-i18n="f4p"></p></div>
+    </div>
+  </section>
+
+  <section id="notify">
+    <h2 data-i18n="notifyTitle"></h2>
+    <p class="section-sub" data-i18n="notifySub"></p>
+    <ol class="steps">
+      <li><h3 data-i18n="n1t"></h3><p data-i18n="n1p"></p></li>
+      <li><h3 data-i18n="n2t"></h3><p data-i18n="n2p"></p></li>
+      <li><h3 data-i18n="n3t"></h3><p data-i18n="n3p"></p></li>
+      <li><h3 data-i18n="n4t"></h3><p data-i18n="n4p"></p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>MeowProxy · <a href="https://github.com/meowproxy/meowproxy" target="_blank" rel="noopener">github.com/meowproxy/meowproxy</a></p>
+    <p data-i18n="footerNote"></p>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+zh:{
+  tagline:"让通知准时到达的代理客户端",
+  heroSub:"Windows 与 Android 双平台，界面清晰，连接稳定。针对 Telegram 等应用在代理下通知延迟、不响的问题做了专门处理。",
+  ctaDownload:"下载",
+  dlTitle:"下载", dlSub:"客户端正在开发中，首个版本发布后会在这里提供下载。",
+  winNote:"Windows 10 / 11，安装版与便携版", andNote:"Android 8.0 及以上，APK 直装",
+  comingSoon:"Coming Soon · 开发中",
+  featTitle:"功能", featSub:"够用、清楚、不折腾。",
+  f1t:"六协议支持", f1p:"VMess、VLESS（含 Reality）、Trojan、Shadowsocks、Hysteria2、TUIC，主流节点开箱可用。",
+  f2t:"订阅导入", f2p:"粘贴订阅链接或节点文本即可导入，支持 Base64 订阅体，节点卡片式列表，延迟一目了然。",
+  f3t:"pool-filter 一键导入", f3p:"内置 pool-filter 节点池入口，一键导入免费筛选节点，和你的订阅并排管理。",
+  f4t:"规则分流", f4p:"国内外流量自动分流，推送通道永远直连，规则可调，默认配置开箱即用。",
+  notifyTitle:"通知异常处理", notifySub:"代理开着，Telegram 通知却迟到？MeowProxy 从四处下手：",
+  n1t:"推送通道直连", n1p:"APNs、FCM 等推送域名永不进入代理，DNS 同步本地解析，通知不绕路。",
+  n2t:"切换节点不断连", n2p:"更换节点时不掐断现有连接，Telegram 长连接保持在线，消息不中断。",
+  n3t:"防节点抖动", n3p:"自动选优带容差，不因几十毫秒的波动频繁跳节点，避免 IP 反复变化打断会话。",
+  n4t:"安静常驻", n4p:"Android 前台通知低重要性，无声无横幅，保活不扰人。",
+  footerNote:"开源项目，开发中。内核基于开源 sing-box 集成。"
+},
+en:{
+  tagline:"The proxy client that keeps your notifications on time",
+  heroSub:"For Windows and Android. A clear interface, a stable connection, and dedicated handling for delayed or missing Telegram notifications behind a proxy.",
+  ctaDownload:"Download",
+  dlTitle:"Download", dlSub:"The client is in development. Downloads will appear here with the first release.",
+  winNote:"Windows 10 / 11, installer and portable builds", andNote:"Android 8.0+, direct APK",
+  comingSoon:"Coming Soon · In development",
+  featTitle:"Features", featSub:"Capable, clear, no fuss.",
+  f1t:"Six protocols", f1p:"VMess, VLESS (incl. Reality), Trojan, Shadowsocks, Hysteria2 and TUIC — mainstream nodes work out of the box.",
+  f2t:"Subscription import", f2p:"Paste a subscription URL or node links to import. Base64 subscription bodies supported, card-style node list with visible latency.",
+  f3t:"pool-filter one-tap import", f3p:"Built-in entry for the pool-filter node pool: import free screened nodes in one tap, managed alongside your subscriptions.",
+  f4t:"Rule-based routing", f4p:"Domestic and overseas traffic split automatically, push channels always go direct, rules adjustable with sane defaults.",
+  notifyTitle:"Notification reliability", notifySub:"Proxy on, but Telegram notifications arrive late? MeowProxy tackles it four ways:",
+  n1t:"Push channels go direct", n1p:"APNs, FCM and other push domains never enter the proxy, with local DNS resolution — notifications take no detour.",
+  n2t:"Switching without disconnects", n2p:"Changing nodes does not cut existing connections, so Telegram's long-lived connection stays online.",
+  n3t:"Anti-flapping selection", n3p:"Auto-selection with tolerance avoids hopping nodes over a few dozen milliseconds, keeping your IP — and sessions — stable.",
+  n4t:"Quiet presence", n4p:"On Android the foreground notification is low-importance: silent, no banners, alive without bothering you.",
+  footerNote:"Open source, in development. Core integration based on the open-source sing-box."
+},
+ja:{
+  tagline:"通知を時間どおりに届けるプロキシクライアント",
+  heroSub:"Windows と Android 対応。見やすい画面と安定した接続に加え、プロキシ利用時に Telegram の通知が遅れる・鳴らない問題へ専用の対策を入れています。",
+  ctaDownload:"ダウンロード",
+  dlTitle:"ダウンロード", dlSub:"現在開発中です。最初のリリースとあわせて、ここで配布します。",
+  winNote:"Windows 10 / 11、インストーラー版とポータブル版", andNote:"Android 8.0 以降、APK 直接配布",
+  comingSoon:"Coming Soon · 開発中",
+  featTitle:"機能", featSub:"十分で、わかりやすく、手間いらず。",
+  f1t:"6 プロトコル対応", f1p:"VMess、VLESS（Reality 含む）、Trojan、Shadowsocks、Hysteria2、TUIC。主要ノードがそのまま使えます。",
+  f2t:"サブスクリプション取り込み", f2p:"URL やノードリンクを貼るだけで取り込み。Base64 形式にも対応し、カード型リストで遅延が見えます。",
+  f3t:"pool-filter ワンタップ取り込み", f3p:"pool-filter ノードプールの入口を内蔵。無料の選別済みノードをワンタップで取り込み、購読と並べて管理できます。",
+  f4t:"ルール分流", f4p:"国内外の通信を自動で振り分け、プッシュ経路は常に直結。ルールは調整可能で、初期設定のままでも使えます。",
+  notifyTitle:"通知異常への対策", notifySub:"プロキシを入れると Telegram の通知が遅れる。その原因に 4 つの方法で対処します。",
+  n1t:"プッシュ経路は直結", n1p:"APNs や FCM などのプッシュ用ドメインはプロキシに入れず、DNS もローカルで解決。通知が遠回りしません。",
+  n2t:"切替で切断しない", n2p:"ノードを替えても既存の接続は切らず、Telegram の常時接続を維持します。",
+  n3t:"ノードのばたつき防止", n3p:"自動選択に許容差を持たせ、数十ミリ秒の揺れで跳び回らないようにし、IP とセッションを安定させます。",
+  n4t:"静かな常駐", n4p:"Android の前面通知は低重要度で、無音・バナーなし。邪魔をせずに生き続けます。",
+  footerNote:"オープンソース、開発中。コアはオープンソースの sing-box を統合しています。"
+},
+ko:{
+  tagline:"알림이 제시간에 도착하는 프록시 클라이언트",
+  heroSub:"Windows와 Android를 지원합니다. 깔끔한 화면과 안정적인 연결, 그리고 프록시 사용 시 Telegram 알림이 늦거나 오지 않는 문제에 대한 전용 처리를 담았습니다.",
+  ctaDownload:"다운로드",
+  dlTitle:"다운로드", dlSub:"현재 개발 중입니다. 첫 릴리스와 함께 이곳에서 제공합니다.",
+  winNote:"Windows 10 / 11, 설치판과 포터블판", andNote:"Android 8.0 이상, APK 직접 설치",
+  comingSoon:"Coming Soon · 개발 중",
+  featTitle:"기능", featSub:"충분하고, 명확하고, 번거롭지 않게.",
+  f1t:"6개 프로토콜 지원", f1p:"VMess, VLESS(Reality 포함), Trojan, Shadowsocks, Hysteria2, TUIC. 주요 노드를 바로 사용할 수 있습니다.",
+  f2t:"구독 가져오기", f2p:"구독 URL이나 노드 링크를 붙여넣으면 가져옵니다. Base64 구독 본문을 지원하고, 카드형 목록에서 지연을 확인할 수 있습니다.",
+  f3t:"pool-filter 원탭 가져오기", f3p:"pool-filter 노드 풀 입구를 내장했습니다. 무료 선별 노드를 한 번에 가져와 구독과 나란히 관리하세요.",
+  f4t:"규칙 기반 분기", f4p:"국내외 트래픽을 자동 분리하고 푸시 채널은 항상 직접 연결합니다. 규칙은 조정 가능하며 기본값으로도 충분합니다.",
+  notifyTitle:"알림 이상 처리", notifySub:"프록시를 켜면 Telegram 알림이 늦어지나요? 네 가지 방법으로 해결합니다.",
+  n1t:"푸시 채널 직접 연결", n1p:"APNs, FCM 등 푸시 도메인은 프록시에 넣지 않고 DNS도 로컬에서 해석해 알림이 돌아가지 않습니다.",
+  n2t:"전환해도 끊기지 않음", n2p:"노드를 바꿔도 기존 연결을 끊지 않아 Telegram의 상시 연결이 유지됩니다.",
+  n3t:"노드 흔들림 방지", n3p:"자동 선택에 허용 오차를 두어 수십 밀리초의 변동으로 노드를 오가지 않으므로 IP와 세션이 안정적입니다.",
+  n4t:"조용한 상주", n4p:"Android 포그라운드 알림은 낮은 중요도로 무음, 배너 없음. 방해 없이 살아 있습니다.",
+  footerNote:"오픈소스, 개발 중. 코어는 오픈소스 sing-box를 통합했습니다."
+},
+ru:{
+  tagline:"Прокси-клиент, с которым уведомления приходят вовремя",
+  heroSub:"Для Windows и Android. Понятный интерфейс, стабильное соединение и специальная обработка задержек и пропаж уведомлений Telegram за прокси.",
+  ctaDownload:"Скачать",
+  dlTitle:"Скачать", dlSub:"Клиент в разработке. Ссылки появятся здесь с первым релизом.",
+  winNote:"Windows 10 / 11, установщик и портативная версия", andNote:"Android 8.0+, прямой APK",
+  comingSoon:"Coming Soon · В разработке",
+  featTitle:"Возможности", featSub:"Достаточно, понятно, без лишних хлопот.",
+  f1t:"Шесть протоколов", f1p:"VMess, VLESS (включая Reality), Trojan, Shadowsocks, Hysteria2 и TUIC — основные узлы работают из коробки.",
+  f2t:"Импорт подписки", f2p:"Вставьте URL подписки или ссылки узлов. Поддерживается Base64, список узлов карточками с видимой задержкой.",
+  f3t:"Импорт pool-filter в одно касание", f3p:"Встроенный вход в пул pool-filter: бесплатные отобранные узлы импортируются в одно касание и управляются рядом с подписками.",
+  f4t:"Маршрутизация по правилам", f4p:"Внутренний и зарубежный трафик разделяются автоматически, push-каналы всегда идут напрямую, правила настраиваются.",
+  notifyTitle:"Надёжность уведомлений", notifySub:"Прокси включён, а уведомления Telegram опаздывают? MeowProxy решает это четырьмя способами:",
+  n1t:"Push-каналы — напрямую", n1p:"Домены APNs, FCM и другие push-домены никогда не попадают в прокси, DNS разрешается локально — уведомления не делают крюк.",
+  n2t:"Переключение без разрывов", n2p:"Смена узла не рвёт существующие соединения, поэтому постоянное соединение Telegram остаётся онлайн.",
+  n3t:"Защита от дёргания узлов", n3p:"Автовыбор с допуском не прыгает между узлами из-за десятков миллисекунд, IP и сессии остаются стабильными.",
+  n4t:"Тихое присутствие", n4p:"На Android уведомление переднего плана имеет низкую важность: без звука и баннеров, живо и ненавязчиво.",
+  footerNote:"Открытый исходный код, в разработке. Ядро интегрировано на базе открытого sing-box."
+}
+};
+const HTML_LANG = {zh:"zh-CN",en:"en",ja:"ja",ko:"ko",ru:"ru"};
+function setLang(lang){
+  const dict = I18N[lang] || I18N.zh;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.documentElement.lang = HTML_LANG[lang] || "zh-CN";
+  document.title = "MeowProxy — " + dict.tagline;
+  document.querySelectorAll("#langs button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+  try{ localStorage.setItem("meowproxy-lang", lang); }catch(e){}
+}
+document.querySelectorAll("#langs button").forEach(b=>{
+  b.addEventListener("click", ()=>setLang(b.dataset.lang));
+});
+let saved = null;
+try{ saved = localStorage.getItem("meowproxy-lang"); }catch(e){}
+setLang(I18N[saved] ? saved : "zh");
+</script>
+</body>
+</html>
